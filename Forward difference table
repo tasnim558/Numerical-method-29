@@ -1,0 +1,109 @@
+
+#include <iostream>
+#include <iomanip>
+using namespace std;
+
+int main()
+{
+    int n;
+    double x[100], y[100][100];
+    double value, h, u, result;
+
+    cout << "Enter number of data: ";
+    cin >> n;
+
+    cout << "Enter x and y values:\n";
+
+    for(int i = 0; i < n; i++)
+    {
+        cin >> x[i] >> y[i][0];
+    }
+
+    cout << "Enter the value of x: ";
+    cin >> value;
+
+    // Forward Difference Table
+    for(int j = 1; j < n; j++)
+    {
+        for(int i = 0; i < n-j; i++)
+        {
+            y[i][j] = y[i+1][j-1] - y[i][j-1];
+        }
+    }
+
+    cout << defaultfloat;
+
+    // Print Difference Table
+    cout << "\nForward Difference Table\n";
+    cout << "x\t y";
+
+    for(int j = 1; j < n; j++)
+{
+    cout << "\ty" << j;
+}
+
+    cout << endl;
+
+    for(int i = 0; i < n; i++)
+    {
+        cout << x[i];
+
+        for(int j = 0; j < n-i; j++)
+        {
+            cout << "\t" << y[i][j];
+        }
+
+        cout << endl;
+    }
+
+    // Calculate h and u
+    h = x[1] - x[0];
+    u = (value - x[0]) / h;
+
+    cout << "\nCalculation of h:\n";
+    cout << "h = " << x[1] << " - " << x[0]
+         << " = " << h << endl;
+
+    cout << "\nCalculation of u:\n";
+    cout << "u = (x - x0) / h\n";
+    cout << "u = (" << value << " - " << x[0]
+         << ") / " << h << " = " << u << endl;
+
+    // Newton's Forward Formula
+    cout << "\nNewton's Forward Formula:\n";
+    cout << "y = y0 + uy1 + u(u-1)/2! y2 + ...\n";
+
+    // Calculation
+    cout << "\nCalculation:\n";
+
+    result = y[0][0];
+
+    cout << "y = " << result;
+
+    for(int i = 1; i < n; i++)
+    {
+        double numerator = 1;
+        double factorial = 1;
+
+        for(int j = 0; j < i; j++)
+        {
+            numerator = numerator * (u - j);
+        }
+
+        for(int j = 1; j <= i; j++)
+        {
+            factorial = factorial * j;
+        }
+
+        double term = (numerator / factorial) * y[0][i];
+
+        cout << " + (" << numerator << "/" << factorial
+             << " * " << y[0][i] << ")";
+
+        result = result + term;
+    }
+
+    cout << "\n\nFinal Answer = " << result << endl;
+
+    return 0;
+}
